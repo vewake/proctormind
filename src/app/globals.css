@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * ProctorMind design tokens.
+ * Aesthetic: Apple's calm neutrals + Stripe's blurple + Cloudflare's orange as a warm second accent.
+ * Always use these tokens (bg-canvas, bg-surface, text-fg-muted, border-line, bg-accent …) instead of raw colors.
+ */
+:root {
+  --canvas: #fbfbfd;
+  --surface: #ffffff;
+  --surface-2: #f5f5f7;
+  --surface-3: #ececf0;
+  --line: rgb(10 10 20 / 0.08);
+  --line-strong: rgb(10 10 20 / 0.14);
+  --fg: #0b0b12;
+  --fg-muted: #555563;
+  --fg-subtle: #6b6b78;
+  --accent: #635bff;
+  --accent-hover: #5249f0;
+  /* button fills with white text (AA ≥ 4.5:1 in both themes) */
+  --accent-solid: #635bff;
+  --accent-solid-hover: #5249f0;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(99 91 255 / 0.1);
+  --orange: #f6821f;
+  --orange-soft: rgb(246 130 31 / 0.12);
+  --success: #12a150;
+  --success-soft: rgb(18 161 80 / 0.1);
+  --warning: #d97706;
+  --warning-soft: rgb(217 119 6 / 0.12);
+  --danger: #e5484d;
+  --danger-soft: rgb(229 72 77 / 0.1);
+  --info: #0b93e8;
+  --info-soft: rgb(11 147 232 / 0.1);
+  /* status colors as TEXT on surface/canvas (AA); the plain status colors are for fills, dots and icons */
+  --success-fg: #0f7a3d;
+  --warning-fg: #b45309;
+  --orange-fg: #c2410c;
+  --danger-fg: #c9282e;
+  /* destructive button fill with white text (AA) */
+  --danger-solid: #c9282e;
+  --info-fg: #0369a1;
+  --shadow-color: 230 20% 20%;
+  --editor-bg: #fdfdfe;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #08080b;
+  --surface: #111116;
+  --surface-2: #17171d;
+  --surface-3: #202028;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.15);
+  --fg: #f3f3f6;
+  --fg-muted: #a6a6b3;
+  --fg-subtle: #8b8b98;
+  --accent: #7c75ff;
+  --accent-hover: #8e88ff;
+  --accent-solid: #5b53f5;
+  --accent-solid-hover: #6a63ff;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(124 117 255 / 0.16);
+  --orange: #ff9a3d;
+  --orange-soft: rgb(255 154 61 / 0.14);
+  --success: #2fcf78;
+  --success-soft: rgb(47 207 120 / 0.14);
+  --warning: #f5a524;
+  --warning-soft: rgb(245 165 36 / 0.14);
+  --danger: #ff6369;
+  --danger-soft: rgb(255 99 105 / 0.14);
+  --info: #3eb0ff;
+  --info-soft: rgb(62 176 255 / 0.14);
+  --success-fg: #2fcf78;
+  --warning-fg: #f5a524;
+  --orange-fg: #ff9a3d;
+  --danger-fg: #ff6369;
+  --danger-solid: #d63a40;
+  --info-fg: #3eb0ff;
+  --shadow-color: 240 30% 2%;
+  --editor-bg: #0d0d12;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-hover: var(--accent-solid-hover);
+  --color-success-fg: var(--success-fg);
+  --color-warning-fg: var(--warning-fg);
+  --color-orange-fg: var(--orange-fg);
+  --color-danger-fg: var(--danger-fg);
+  --color-danger-solid: var(--danger-solid);
+  --color-info-fg: var(--info-fg);
+  --color-orange: var(--orange);
+  --color-orange-soft: var(--orange-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  /*
+   * Type scale — use these instead of arbitrary text-[Npx]: text-micro 11 · text-caption 12 · text-small 13 ·
+   * text-body 14 · text-body-lg 15 · text-lead 17 · text-title-sm 20 · text-title 24 · text-display-sm 30 ·
+   * text-display 36 · text-display-lg 44. Page H1 = PageTitle (text-display-sm sm:text-display).
+   */
+  --text-micro: 11px;
+  --text-micro--line-height: 16px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-small: 13px;
+  --text-small--line-height: 20px;
+  --text-body: 14px;
+  --text-body--line-height: 22px;
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 24px;
+  --text-lead: 17px;
+  --text-lead--line-height: 27px;
+  --text-title-sm: 20px;
+  --text-title-sm--line-height: 28px;
+  --text-title: 24px;
+  --text-title--line-height: 32px;
+  --text-display-sm: 30px;
+  --text-display-sm--line-height: 36px;
+  --text-display: 36px;
+  --text-display--line-height: 42px;
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 50px;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "SF Pro Text", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 4px 12px -2px hsl(var(--shadow-color) / 0.06);
+  --shadow-lift: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 12px 32px -8px hsl(var(--shadow-color) / 0.16);
+  --shadow-float: 0 2px 4px hsl(var(--shadow-color) / 0.05), 0 24px 64px -16px hsl(var(--shadow-color) / 0.28);
+
+  --animate-shimmer: shimmer 2.2s linear infinite;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -12px, 0) scale(1.02); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.55; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes pm-rise {
+  from { opacity: 0; transform: translate3d(0, var(--pm-rise-y, 16px), 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mesh-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  33% { transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.06); }
+  66% { transform: translate3d(-3%, 4%, 0) rotate(-6deg) scale(0.97); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--canvas);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  * {
+    border-color: var(--line);
+  }
+}
+
+@layer components {
+  /* Brand gradient text: blurple → violet → orange */
+  .text-gradient {
+    background: linear-gradient(100deg, var(--accent) 0%, #a855f7 45%, var(--orange) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-brand {
+    background: linear-gradient(120deg, var(--accent) 0%, #a855f7 50%, var(--orange) 100%);
+  }
+  /* Frosted glass (nav bars, floating panels) */
+  .glass {
+    background: color-mix(in oklab, var(--surface) 72%, transparent);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  /* Denser glass for panels that sit over busy content (mobile menus): headings must not show through */
+  .glass-strong {
+    background: color-mix(in oklab, var(--surface) 86%, transparent);
+    backdrop-filter: saturate(180%) blur(24px);
+  }
+  /* Subtle dotted grid background */
+  .bg-dots {
+    background-image: radial-gradient(color-mix(in oklab, var(--fg) 14%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  /* Stripe-style animated mesh gradient. Put inside a relative, overflow-hidden container. */
+  .mesh {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(40% 50% at 20% 30%, rgb(99 91 255 / 0.55), transparent 70%),
+      radial-gradient(35% 45% at 80% 20%, rgb(246 130 31 / 0.45), transparent 70%),
+      radial-gradient(40% 50% at 60% 80%, rgb(168 85 247 / 0.45), transparent 70%),
+      radial-gradient(30% 40% at 10% 90%, rgb(14 165 233 / 0.35), transparent 70%);
+    filter: blur(60px) saturate(140%);
+    animation: mesh-drift 18s ease-in-out infinite;
+    pointer-events: none;
+  }
+  /* Cool-only variant (no orange) for washes behind forms: the orange blob turns muddy brown on dark canvases */
+  .mesh-calm {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(45% 55% at 20% 30%, rgb(99 91 255 / 0.5), transparent 70%),
+      radial-gradient(40% 50% at 80% 20%, rgb(168 85 247 / 0.35), transparent 70%),
+      radial-gradient(35% 45% at 55% 85%, rgb(14 165 233 / 0.25), transparent 70%);
+    filter: blur(60px) saturate(130%);
+    animation: mesh-drift 22s ease-in-out infinite;
+    pointer-events: none;
+  }
+  /* CSS-only entrance for above-the-fold content (works before hydration) */
+  .pm-rise {
+    animation: pm-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+  /* Rendered markdown (problem statements, reports) */
+  .prose-pm {
+    color: var(--fg);
+    line-height: 1.65;
+    font-size: 0.9375rem;
+  }
+  .prose-pm > * + * { margin-top: 0.75em; }
+  .prose-pm h1, .prose-pm h2, .prose-pm h3 { font-weight: 600; letter-spacing: -0.015em; margin-top: 1.25em; }
+  .prose-pm h1 { font-size: 1.35rem; }
+  .prose-pm h2 { font-size: 1.15rem; }
+  .prose-pm h3 { font-size: 1rem; }
+  .prose-pm ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-pm ol { list-style: decimal; padding-left: 1.25rem; }
+  .prose-pm li + li { margin-top: 0.25em; }
+  .prose-pm a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-pm strong { font-weight: 600; }
+  .prose-pm code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.1em 0.35em;
+  }
+  .prose-pm pre {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    /* its own rhythm: a large prompt (text-lead) must not stretch code lines apart */
+    line-height: 1.6;
+    letter-spacing: normal;
+    font-weight: 400;
+  }
+  .prose-pm pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+  .prose-pm table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .prose-pm th, .prose-pm td { border: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: left; }
+  .prose-pm blockquote { border-left: 3px solid var(--line-strong); padding-left: 0.9rem; color: var(--fg-muted); }
+}
+
+/* Thin, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+/* horizontal scrollers (sub-navs, chip rows) that shouldn't show a bar — unlayered so it beats the rule above */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh, .mesh-calm { animation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

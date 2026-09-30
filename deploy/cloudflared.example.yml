@@ -1,0 +1,9 @@
+# Named Cloudflare tunnel → the app (no inbound ports). Copy to deploy/cloudflared.yml (gitignored), fill in the
+# tunnel id from `cloudflared tunnel create <name>` and your hostname; put the credentials JSON at
+# /etc/cloudflared/proctormind.json on the server (see deploy/docker-compose.tunnel.yml).
+tunnel: <your-tunnel-id>
+credentials-file: /etc/cloudflared/creds.json
+ingress:
+  - hostname: <your-hostname>
+    service: http://localhost:3100
+  - service: http_status:404

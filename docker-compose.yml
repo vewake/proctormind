@@ -1,0 +1,35 @@
+# Production deployment (containerised alternative): the app + a named Cloudflare tunnel (no inbound ports).
+#   docker compose up -d --build
+# Needs deploy/cloudflared.yml (from deploy/cloudflared.example.yml) + deploy/tunnel-creds.json (from `cloudflared tunnel create`).
+# Without a named tunnel, use a quick tunnel instead: command: tunnel --no-autoupdate --url http://app:3000
+services:
+  app:
+    build: .
+    image: proctormind-app:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      RUNNER_MODE: docker
+    volumes:
+      - ./data:/app/data
+      # sandbox containers are started on the host daemon (hardened: no network, limits, read-only)
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/system/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
+    volumes:
+      - ./deploy/cloudflared.yml:/etc/cloudflared/config.yml:ro
+      - ./deploy/tunnel-creds.json:/etc/cloudflared/creds.json:ro
+    depends_on:
+      - app

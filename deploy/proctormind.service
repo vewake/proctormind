@@ -1,0 +1,38 @@
+[Unit]
+Description=ProctorMind (Next.js + voice relays)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+# lets the app start sandbox containers without adding the user to the docker group.
+# NOTE: docker access is root-equivalent on this host — the app's own safety rests on never executing
+# untrusted input outside the sandbox (RUNNER_RUNTIME=runsc adds gVisor between candidate code and the kernel).
+SupplementaryGroups=docker
+WorkingDirectory=/home/ubuntu/proctormind
+EnvironmentFile=/home/ubuntu/proctormind/.env
+Environment=NODE_ENV=production PORT=3100 HOSTNAME=127.0.0.1 RUNNER_MODE=docker NEXT_TELEMETRY_DISABLED=1
+ExecStart=/home/ubuntu/proctormind/node_modules/.bin/tsx server.ts
+Restart=always
+RestartSec=3
+
+# Containment: a runaway app (e.g. a hostile upload) is OOM-killed and restarted inside its own cgroup
+# instead of taking other services on the host down with it. Sandbox containers run in Docker's own
+# cgroups with their own limits and are not counted here. Raise MemoryMax if the host has lots of RAM.
+MemoryHigh=1200M
+MemoryMax=1536M
+TasksMax=512
+# Files the app creates (SQLite DB, caches) are private to the ubuntu user.
+UMask=0077
+# Cheap hardening that the app and the docker CLI don't need to get around.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

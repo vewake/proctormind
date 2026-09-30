@@ -1,0 +1,95 @@
+/*
+ * Chart roles for the report + dashboard (validated with the dataviz palette validator):
+ *   series 1 = accent (#635bff / #7c75ff), series 2 = orange stepped for chart use
+ *   (#e46c0b light / #e36f22 dark — the token orange is too light for marks on the dark surface).
+ * Everything is scoped: this file is global CSS and stays loaded after navigation.
+ */
+.pm-viz {
+  --viz-1: var(--accent);
+  --viz-2: #e46c0b;
+  --viz-grid: var(--line);
+  --viz-axis: var(--line-strong);
+  --viz-tick: var(--fg-subtle);
+  --viz-ref: var(--fg-subtle);
+  --viz-band: color-mix(in oklab, var(--fg) 6%, transparent);
+  --viz-surface: var(--surface);
+}
+.dark .pm-viz {
+  --viz-2: #e36f22;
+}
+
+/* Recharts: kill the default focus rectangle on the SVG surface, keep keyboard focus visible on the wrapper */
+.pm-viz .recharts-surface:focus,
+.pm-viz .recharts-wrapper:focus {
+  outline: none;
+}
+.pm-viz .recharts-wrapper:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* Expandable item cards: CSS grid-rows collapse so content stays in the DOM (and prints expanded). */
+.pm-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pm-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.pm-collapse > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+  html:has(.pm-report),
+  html.dark:has(.pm-report) {
+    --canvas: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f5f5f7;
+    --surface-3: #ececf0;
+    --line: rgb(10 10 20 / 0.1);
+    --line-strong: rgb(10 10 20 / 0.18);
+    --fg: #0b0b12;
+    --fg-muted: #4a4a57;
+    --fg-subtle: #7b7b88;
+    --accent: #635bff;
+    --accent-soft: rgb(99 91 255 / 0.1);
+    --orange: #f6821f;
+    --orange-soft: rgb(246 130 31 / 0.12);
+    --success: #12a150;
+    --success-soft: rgb(18 161 80 / 0.1);
+    --warning: #d97706;
+    --warning-soft: rgb(217 119 6 / 0.12);
+    --danger: #e5484d;
+    --danger-soft: rgb(229 72 77 / 0.1);
+    color-scheme: light;
+  }
+  html.dark .pm-report .pm-viz,
+  html.dark .pm-report.pm-viz {
+    --viz-2: #e46c0b;
+  }
+  body:has(.pm-report) {
+    background: #ffffff !important;
+  }
+  body:has(.pm-report) :is(header, nav, aside, [data-print-hide], [data-sonner-toaster]) {
+    display: none !important;
+  }
+  .pm-report * {
+    box-shadow: none !important;
+  }
+  .pm-report .pm-collapse {
+    grid-template-rows: 1fr !important;
+  }
+  .pm-report .pm-print-avoid {
+    break-inside: avoid;
+  }
+  .pm-report .pm-print-break {
+    break-before: page;
+  }
+}

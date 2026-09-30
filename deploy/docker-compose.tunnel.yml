@@ -1,0 +1,11 @@
+# Native deployment: the app runs under systemd (deploy/proctormind.service) on 127.0.0.1:3100;
+# only the named Cloudflare tunnel runs in Docker, on the host network.
+services:
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    network_mode: host
+    command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
+    volumes:
+      - ./cloudflared.yml:/etc/cloudflared/config.yml:ro
+      - /etc/cloudflared/proctormind.json:/etc/cloudflared/creds.json:ro
